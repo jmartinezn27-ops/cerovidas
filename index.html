@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cero Vidas | Educación vial que impacta</title>
+<meta name="description" content="Cero Vidas es una guía educativa gratuita sobre seguridad vial y convivencia en la vía. Contenido libre, sin pagos ni donaciones.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1d3a">
+<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root{
+  --azul-950:#08152b;
+  --azul-900:#0b1d3a;
+  --azul-800:#122a52;
+  --azul-700:#1b3a6b;
+  --azul-600:#24508c;
+  --azul-500:#2f6bb0;
+  --naranja:#ff6b2c;
+  --naranja-oscuro:#e05518;
+  --naranja-claro:#fff1e8;
+  --blanco:#ffffff;
+  --crema:#f7f8fb;
+  --texto:#0e1a2b;
+  --texto-suave:#4a5a72;
+  --borde:#dde5f0;
+  --sombra:0 6px 24px rgba(8,21,43,0.08);
+  --sombra-hover:0 16px 44px rgba(8,21,43,0.16);
+  --radio:16px;
+  --radio-sm:10px;
+  --max:1160px;
+  --trans:0.3s ease;
+  --fuente:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
+  --display:'Arial Black','Helvetica Neue',Impact,sans-serif;
+}
+html, body{ scroll-behavior:smooth; }
+body{
+  font-family:var(--fuente);
+  color:var(--texto);
+  background:var(--crema);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+.contenedor{ width:100%; max-width:var(--max); margin:0 auto; padding:0 26px; }
+
+/* ===== CABECERA ===== */
+.cabecera{
+  position:sticky; top:0; z-index:1000;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--borde);
+}
+.barra-nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 26px; max-width:var(--max); margin:0 auto;
+  flex-wrap:wrap; gap:12px;
+}
+.logo{
+  display:flex; align-items:center; gap:10px;
+  font-weight:900; font-size:1.2rem;
+  color:var(--azul-900); text-decoration:none;
+  letter-spacing:-0.02em;
+  font-family:var(--display);
+}
+.logo-icono{
+  width:42px; height:42px;
+  background:var(--naranja);
+  color:#fff;
+  border-radius:10px;
+  display:grid; place-items:center;
+  font-size:1.2rem;
+  font-weight:900;
+}
+.menu{
+  display:flex; gap:4px; list-style:none;
+  align-items:center; flex-wrap:wrap;
+}
+.menu a{
+  color:var(--texto-suave);
+  padding:8px 14px;
+  border-radius:8px;
+  font-size:0.88rem; font-weight:600;
+  text-decoration:none;
+  transition:all var(--trans);
+}
+.menu a:hover{
+  color:var(--azul-800);
+  background:var(--naranja-claro);
+}
+.menu a.activo{ color:var(--naranja-oscuro); }
+
+.franja-valores{
+  background:var(--azul-900);
+  color:#fff;
+  padding:9px 16px;
+  text-align:center;
+  font-weight:700;
+  font-size:0.8rem;
+  letter-spacing:0.03em;
+}
+.franja-valores span{ color:var(--naranja); }
+
+/* ===== HERO ===== */
+.hero{
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255,107,44,0.18), transparent 40%),
+    linear-gradient(135deg, var(--azul-950) 0%, var(--azul-800) 60%, var(--azul-600) 100%);
+  color:#fff;
+  padding:110px 0 90px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute; bottom:-2px; left:0; right:0;
+  height:80px; background:var(--crema);
+  clip-path:ellipse(72% 100% at 50% 100%);
+}
+.hero .contenedor{ position:relative; z-index:2; }
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.hero h1{
+  font-family:var(--display);
+  font-size:clamp(2.4rem,6vw,4.2rem);
+  line-height:1.05;
+  font-weight:900;
+  color:#fff;
+  letter-spacing:-0.03em;
+  margin-bottom:22px;
+  text-transform:uppercase;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--naranja);
+}
+.hero p.subtitulo{
+  font-size:1.12rem;
+  color:rgba(255,255,255,0.86);
+  max-width:560px;
+  line-height:1.75;
+}
+.hero-botones{
+  display:flex; gap:14px; flex-wrap:wrap;
+  margin-top:38px;
+}
+.boton{
+  display:inline-block;
+  padding:14px 32px;
+  font-weight:800; font-size:0.9rem;
+  letter-spacing:0.03em;
+  border-radius:10px;
+  transition:all var(--trans);
+  text-decoration:none;
+  cursor:pointer;
+  font-family:var(--fuente);
+  text-transform:uppercase;
+}
+.boton.primario{
+  background:var(--naranja);
+  color:#fff;
+  border:1.5px solid var(--naranja);
+  box-shadow:0 8px 28px rgba(255,107,44,0.35);
+}
+.boton.primario:hover{
+  background:var(--naranja-oscuro);
+  border-color:var(--naranja-oscuro);
+  transform:translateY(-2px);
+}
+.boton.secundario{
+  background:transparent;
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,0.4);
+}
+.boton.secundario:hover{
+  border-color:#fff;
+  background:rgba(255,255,255,0.1);
+}
+
+.hero-panel{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:16px;
+  padding:28px;
+  backdrop-filter:blur(10px);
+}
+.hero-panel .etiqueta-mini{
+  display:block;
+  font-size:0.7rem;
+  font-weight:800;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--naranja);
+  margin-bottom:18px;
+}
+.hero-panel ul{
+  list-style:none;
+  display:grid; gap:12px;
+}
+.hero-panel li{
+  display:flex; justify-content:space-between;
+  align-items:baseline;
+  padding-bottom:10px;
+  border-bottom:1px dashed rgba(255,255,255,0.2);
+  font-size:0.92rem;
+}
+.hero-panel li span:first-child{
+  font-weight:600; color:#fff;
+}
+.hero-panel li span:last-child{
+  color:var(--naranja);
+  font-weight:800;
+  font-size:0.82rem;
+}
+
+/* ===== SECCIONES ===== */
+.seccion{
+  padding:90px 0;
+  border-bottom:1px solid var(--borde);
+}
+.seccion:nth-child(even){ background:var(--blanco); }
+.seccion-encabezado{ max-width:740px; margin-bottom:50px; }
+.etiqueta-seccion{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:0.72rem;
+  font-weight:800;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--naranja-oscuro);
+  margin-bottom:16px;
+}
+.etiqueta-seccion::before{
+  content:'';
+  width:28px; height:2px;
+  background:var(--naranja);
+}
+h2{
+  font-family:var(--display);
+  font-size:clamp(1.8rem,3.6vw,2.7rem);
+  font-weight:900;
+  color:var(--azul-900);
+  letter-spacing:-0.02em;
+  line-height:1.12;
+  margin-bottom:14px;
+  text-transform:uppercase;
+}
+h3{
+  font-size:1.08rem;
+  font-weight:800;
+  color:var(--azul-800);
+  margin-bottom:8px;
+}
+p{ margin:0 0 1.1rem; color:var(--texto); }
+p:last-child{ margin-bottom:0; }
+
+.rejilla{ display:grid; gap:20px; }
+.rejilla-2{ grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+.rejilla-3{ grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); }
+.rejilla-4{ grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+
+.tarjeta{
+  background:var(--blanco);
+  border:1px solid var(--borde);
+  border-radius:var(--radio);
+  padding:28px 24px;
+  transition:all var(--trans);
+  position:relative;
+  overflow:hidden;
+}
+.tarjeta::before{
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--naranja), var(--azul-500));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform var(--trans);
+}
+.tarjeta:hover{
+  border-color:var(--naranja);
+  transform:translateY(-4px);
+  box-shadow:var(--sombra-hover);
+}
+.tarjeta:hover::before{ transform:scaleX(1); }
+.tarjeta .icono{
+  font-size:1.8rem;
+  display:inline-block;
+  margin-bottom:14px;
+}
+.tarjeta p{
+  font-size:0.94rem;
+  color:var(--texto-suave);
+}
+
+.aviso{
+  padding:26px 30px;
+  border:1px solid var(--borde);
+  border-left:4px solid var(--naranja);
+  background:var(--naranja-claro);
+  border-radius:12px;
+  margin:26px 0;
+}
+.aviso h3{ margin-bottom:8px; color:var(--azul-900); }
+.aviso p{ font-size:0.95rem; color:var(--texto); }
+.aviso.info{
+  border-left-color:var(--azul-600);
+  background:#eef4fb;
+}
+.aviso.info h3{ color:var(--azul-800); }
+.aviso.exito{
+  border-left-color:var(--naranja);
+  background:var(--naranja-claro);
+}
+
+.indice-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.indice-enlace{
+  display:flex; align-items:center; gap:12px;
+  background:var(--blanco);
+  border:1px solid var(--borde);
+  border-radius:var(--radio-sm);
+  padding:15px 18px;
+  font-weight:700;
+  color:var(--azul-900);
+  text-decoration:none;
+  transition:all var(--trans);
+  font-size:0.92rem;
+}
+.indice-enlace:hover{
+  border-color:var(--naranja);
+  color:var(--naranja-oscuro);
+  transform:translateX(4px);
+}
+
+.glosario-lista{ display:grid; gap:12px; }
+.glosario-item{
+  background:var(--blanco);
+  border:1px solid var(--borde);
+  border-left:4px solid var(--azul-600);
+  border-radius:var(--radio-sm);
+  padding:18px 22px;
+}
+.glosario-item dt{
+  font-weight:900;
+  color:var(--azul-900);
+  font-size:1.05rem;
+  margin-bottom:4px;
+}
+.glosario-item dd{ margin:0; color:var(--texto-suave); }
+
+.faq-lista{ display:grid; gap:12px; }
+.faq-item{
+  border:1px solid var(--borde);
+  background:var(--blanco);
+  border-radius:var(--radio-sm);
+  padding:22px 26px;
+}
+.faq-item h3{ margin-top:0; margin-bottom:8px; }
+.faq-item p{ margin:0; color:var(--texto-suave); }
+
+.banda-final{
+  background:var(--azul-900);
+  padding:80px 0;
+  text-align:center;
+}
+.banda-final h2{ color:#fff; margin-bottom:18px; }
+.banda-final p{
+  font-size:1.08rem;
+  color:rgba(255,255,255,0.85);
+  max-width:780px;
+  margin:0 auto;
+  line-height:1.8;
+}
+.banda-final strong{ color:var(--naranja); }
+
+.pie{
+  background:var(--azul-950);
+  color:rgba(255,255,255,0.75);
+  padding:60px 0 26px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.pie-rejilla{
+  display:grid;
+  grid-template-columns:1.4fr repeat(3,1fr);
+  gap:40px; margin-bottom:40px;
+}
+.pie h4{
+  color:#fff;
+  margin-bottom:14px;
+  font-size:1rem;
+  font-family:var(--display);
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+}
+.pie p{ color:rgba(255,255,255,0.65); font-size:0.9rem; }
+.pie ul{ list-style:none; padding:0; margin:0; }
+.pie ul li{ margin-bottom:8px; }
+.pie ul a{
+  color:rgba(255,255,255,0.72);
+  font-size:0.9rem;
+  text-decoration:none;
+  transition:color var(--trans);
+}
+.pie ul a:hover{ color:var(--naranja); }
+.pie-legal{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:24px;
+  font-size:0.82rem;
+  text-align:center;
+  color:rgba(255,255,255,0.55);
+}
+.pie-legal a{
+  color:rgba(255,255,255,0.75);
+  margin:0 8px;
+  text-decoration:none;
+}
+.pie-legal a:hover{ color:var(--naranja); }
+
+@media (max-width:900px){
+  .hero{ padding:70px 0 56px; }
+  .hero-grid{ grid-template-columns:1fr; gap:40px; }
+  .pie-rejilla{ grid-template-columns:1fr 1fr; }
+  .seccion{ padding:60px 0; }
+}
+@media (max-width:640px){
+  .barra-nav{ padding:14px 18px; }
+  .contenedor{ padding:0 18px; }
+  .menu a{ padding:6px 10px; font-size:0.8rem; }
+  .pie-rejilla{ grid-template-columns:1fr; gap:28px; }
+  .hero-botones{ flex-direction:column; align-items:stretch; }
+  .boton{ text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="barra-nav" aria-label="Navegación principal">
+    <a href="index.html" class="logo">
+      <span class="logo-icono">0</span>
+      <span>Cero Vidas</span>
+    </a>
+    <ul class="menu">
+      <li><a href="index.html" class="activo">Inicio</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#movilidad">Movilidad</a></li>
+      <li><a href="#transporte">Transporte</a></li>
+      <li><a href="#glosario">Glosario</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="franja-valores">🚦 Educación vial gratuita · <span>Cero vidas perdidas en la vía</span> · Sin pagos · Sin donaciones</div>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="contenedor">
+      <div class="hero-grid">
+        <div>
+          <h1>Cero vidas perdidas. <em>Esa es la meta.</em></h1>
+          <p class="subtitulo">Cero Vidas es una guía educativa sobre seguridad vial, movilidad y convivencia. Contenido claro, gratuito y de libre acceso para todas las personas.</p>
+          <div class="hero-botones">
+            <a href="#seguridad" class="boton primario">Comenzar a aprender</a>
+            <a href="#indice" class="boton secundario">Ver todos los temas</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <span class="etiqueta-mini">// En esta guía</span>
+          <ul>
+            <li><span>Seguridad vial</span><span>01</span></li>
+            <li><span>Movilidad</span><span>02</span></li>
+            <li><span>Transporte público</span><span>03</span></li>
+            <li><span>Glosario</span><span>04</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="sobre">
+    <div class="contenedor">
+      <div class="seccion-encabezado">
+        <span class="etiqueta-seccion">Sección 01 · Sobre esta guía</span>
+        <h2>Un proyecto educativo con una meta clara</h2>
+        <p>Cero Vidas nace con un propósito directo: que cualquier persona entienda cómo moverse con seguridad y respeto. Sin tecnicismos innecesarios, sin pagos, sin donaciones.</p>
+      </div>
+      <div class="aviso exito">
+        <h3>📌 Aviso de financiación</h3>
+        <p>Esta guía es <strong>100% financiada y escrita por su autor</strong>. <strong>No se aceptan donaciones, no se procesan pagos y no se vende ningún producto ni servicio.</strong> Todo el contenido es de <strong>libre acceso</strong>.</p>
+      </div>
+      <div class="rejilla rejilla-3">
+        <div class="tarjeta"><span class="icono">🎯</span><h3>Objetivo</h3><p>Difundir información clara y práctica sobre seguridad vial, movilidad y transporte público en Colombia.</p></div>
+        <div class="tarjeta"><span class="icono">🤝</span><h3>Para quién</h3><p>Para peatones, ciclistas, motociclistas, conductores, pasajeros y familias enteras.</p></div>
+        <div class="tarjeta"><span class="icono">💚</span><h3>Sin fines comerciales</h3><p>Es una iniciativa personal de divulgación educativa para aportar información útil a la comunidad.</p></div>
+      </div>
+      <div class="aviso info">
+        <h3>Aviso de contenido educativo</h3>
+        <p>La información de este sitio es de carácter <strong>educativo y orientativo</strong>. No reemplaza la normativa oficial de tránsito, la señalización en la vía ni las indicaciones de las autoridades competentes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="indice">
+    <div class="contenedor">
+      <div class="seccion-encabezado">
+        <span class="etiqueta-seccion">Sección 02 · Índice</span>
+        <h2>Todos los temas de la guía</h2>
+        <p>Puedes leerla de principio a fin o saltar directamente al tema que te interese.</p>
+      </div>
+      <div class="indice-grid">
+        <a href="#seguridad" class="indice-enlace">¿Qué es la seguridad vial?</a>
+        <a href="#movilidad" class="indice-enlace">¿Qué es la movilidad vial?</a>
+        <a href="#transporte" class="indice-enlace">Transporte público</a>
+        <a href="#glosario" class="indice-enlace">Glosario de términos</a>
+        <a href="#faq" class="indice-enlace">Preguntas frecuentes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="seguridad">
+    <div class="contenedor">
+      <div class="seccion-encabezado">
+        <span class="etiqueta-seccion">Sección 03 · Seguridad vial</span>
+        <h2>¿Qué es la seguridad vial?</h2>
+      </div>
+      <p>La <strong>seguridad vial</strong> es el conjunto de acciones, normas y comportamientos orientados a <strong>prevenir los siniestros de tránsito y reducir sus consecuencias</strong>.</p>
+      <p>Hoy se promueve la <strong>visión de cero muertes</strong> en las vías: el principio de que ninguna persona debería perder la vida o sufrir lesiones graves al desplazarse.</p>
+      <div class="aviso">
+        <h3>¿Por qué decimos "siniestro" y no "accidente"?</h3>
+        <p>La palabra "accidente" sugiere algo inevitable o producto del azar. La mayoría de los hechos de tránsito son <strong>prevenibles</strong> y tienen causas identificables como el exceso de velocidad, el alcohol o la distracción.</p>
+      </div>
+      <h3>Los pilares de la seguridad vial</h3>
+      <div class="rejilla rejilla-3">
+        <div class="tarjeta"><span class="icono">🧠</span><h3>Comportamiento</h3><p>Educación, prudencia y cultura vial.</p></div>
+        <div class="tarjeta"><span class="icono">🛣️</span><h3>Vías seguras</h3><p>Infraestructura diseñada para reducir riesgos.</p></div>
+        <div class="tarjeta"><span class="icono">🚗</span><h3>Vehículos seguros</h3><p>Vehículos en buen estado técnico y mecánico.</p></div>
+        <div class="tarjeta"><span class="icono">🚑</span><h3>Atención oportuna</h3><p>Respuesta rápida tras un siniestro vial.</p></div>
+        <div class="tarjeta"><span class="icono">📜</span><h3>Gestión y normas</h3><p>Leyes y reglas que ordenan la circulación.</p></div>
+        <div class="tarjeta"><span class="icono">📊</span><h3>Datos y prevención</h3><p>Análisis para prevenir nuevos siniestros.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="movilidad">
+    <div class="contenedor">
+      <div class="seccion-encabezado">
+        <span class="etiqueta-seccion">Sección 04 · Conceptos</span>
+        <h2>¿Qué es la movilidad vial?</h2>
+      </div>
+      <p>La <strong>movilidad vial</strong> es la capacidad de las personas y los bienes para desplazarse de un lugar a otro dentro de un territorio, utilizando las vías y los distintos medios de transporte disponibles.</p>
+      <p>Cuando hablamos de movilidad responsable, no pensamos únicamente en ir rápido, sino en desplazarnos de forma <strong>segura, eficiente, sostenible y accesible para todas las personas</strong>.</p>
+      <h3>Los elementos de la movilidad</h3>
+      <div class="rejilla rejilla-4">
+        <div class="tarjeta"><span class="icono">🚶</span><h3>Las personas</h3><p>Quienes se desplazan: peatones, pasajeros, ciclistas y conductores.</p></div>
+        <div class="tarjeta"><span class="icono">🛣️</span><h3>La infraestructura</h3><p>Vías, andenes, ciclorrutas, paraderos, semáforos y señalización.</p></div>
+        <div class="tarjeta"><span class="icono">🚌</span><h3>Los vehículos</h3><p>Buses, autos, motos, bicicletas, patinetes y vehículos de carga.</p></div>
+        <div class="tarjeta"><span class="icono">📋</span><h3>Las normas</h3><p>Reglas de tránsito que ordenan la circulación y protegen a todos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="transporte">
+    <div class="contenedor">
+      <div class="seccion-encabezado">
+        <span class="etiqueta-seccion">Sección 05 · Transporte público</span>
+        <h2>¿Cómo funciona el transporte público en Colombia?</h2>
+      </div>
+      <p>El transporte público en Colombia es el conjunto de servicios que permiten que las personas se desplacen en vehículos compartidos operados de forma organizada según la normativa local y nacional.</p>
+      <h3>Tipos de transporte público</h3>
+      <div class="rejilla rejilla-2">
+        <div class="tarjeta"><span class="icono">🚇</span><h3>Transporte masivo</h3><p>Sistemas de alta capacidad: metros y sistemas tipo BRT con carriles exclusivos.</p></div>
+        <div class="tarjeta"><span class="icono">🚌</span><h3>Transporte colectivo</h3><p>Buses y busetas que circulan por rutas urbanas en vías compartidas.</p></div>
+        <div class="tarjeta"><span class="icono">🚕</span><h3>Transporte individual</h3><p>Taxis y modalidades autorizados de desplazamiento directo.</p></div>
+        <div class="tarjeta"><span class="icono">🚐</span><h3>Transporte intermunicipal</h3><p>Buses que conectan ciudades y municipios desde terminales autorizadas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="glosario">
+    <div class="contenedor">
+      <div class="seccion-encabezado">
+        <span class="etiqueta-seccion">Sección 06 · Glosario</span>
+        <h2>Glosario de seguridad vial</h2>
+      </div>
+      <dl class="glosario-lista">
+        <div class="glosario-item">
+          <dt>Actor vial</dt>
+          <dd>Toda persona que interactúa en la vía: peatones, ciclistas, motociclistas, conductores y pasajeros.</dd>
+        </div>
+        <div class="glosario-item">
+          <dt>Siniestro vial</dt>
+          <dd>Suceso en la vía que causa daños, lesiones o muertes. Se prefiere este término a "accidente".</dd>
+        </div>
+        <div class="glosario-item">
+          <dt>Peatón</dt>
+          <dd>Persona que se desplaza a pie por la vía o zonas peatonales.</dd>
+        </div>
+        <div class="glosario-item">
+          <dt>SOAT</dt>
+          <dd>Seguro Obligatorio de Accidentes de Tránsito en Colombia, que cubre atención a víctimas de siniestros viales.</dd>
+        </div>
+        <div class="glosario-item">
+          <dt>Señalización vial</dt>
+          <dd>Conjunto de señales, marcas y dispositivos que regulan y orientan el tránsito.</dd>
+        </div>
+        <div class="glosario-item">
+          <dt>Cultura vial</dt>
+          <dd>Conjunto de hábitos, actitudes y normas de convivencia y respeto en la vía.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="seccion" id="faq">
+    <div class="contenedor">
+      <div class="seccion-encabezado">
+        <span class="etiqueta-seccion">Preguntas frecuentes</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-lista">
+        <div class="faq-item">
+          <h3>¿Esta página cobra por su contenido?</h3>
+          <p>No. Cero Vidas es <strong>100% gratuita</strong>. No se procesan pagos, no se aceptan donaciones y todo el contenido es de libre acceso.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿Quién financia este sitio?</h3>
+          <p>Esta guía está <strong>financiada y escrita en su totalidad por su autor</strong>, como aporte educativo independiente.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿La información reemplaza la normativa oficial?</h3>
+          <p>No. El contenido es educativo y orientativo. La norma oficial en Colombia es el Código Nacional de Tránsito y las disposiciones de las autoridades competentes.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿Puedo compartir esta guía?</h3>
+          <p>Sí. Te invitamos a compartirla con tu familia, tus amigos o tu comunidad. Difundir educación vial ayuda a prevenir siniestros.</p>
+        </div>
+      </div>
+      <div class="aviso exito" style="margin-top:30px;">
+        <h3>¿Te resultó útil esta guía?</h3>
+        <p>Compártela con tu familia, tus amigos o tu comunidad. Difundir educación vial ayuda a prevenir siniestros.</p>
+        <a href="contacto.html" class="boton primario" style="margin-top:10px;">Escríbenos tu opinión</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda-final">
+    <div class="contenedor">
+      <h2>Compromiso de transparencia</h2>
+      <p><strong>Cero Vidas</strong> es una guía educativa <strong>100% financiada y escrita por su autor</strong>. No se aceptan donaciones, no se procesan pagos y no se vende ningún producto o servicio. Todo el contenido es de <strong>libre acceso</strong>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div><h4>Cero Vidas</h4><p>Guía educativa moderna y gratuita sobre seguridad vial, movilidad y transporte público en Colombia.</p></div>
+      <div><h4>Temas</h4><ul><li><a href="#seguridad">Seguridad vial</a></li><li><a href="#movilidad">Movilidad vial</a></li><li><a href="#transporte">Transporte público</a></li><li><a href="#glosario">Glosario</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacidad.html">Privacidad</a></li><li><a href="politicas-cookies.html">Cookies</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li>📧 <a href="mailto:contacto@cerovidas.co">contacto@cerovidas.co</a></li><li>🇨🇴 Colombia · Emergencias: 123</li></ul></div>
+    </div>
+    <div class="pie-legal">
+      <p>© 2026 Cero Vidas — Todos los derechos reservados.</p>
+      <p><a href="privacidad.html">Privacidad</a> · <a href="politicas-cookies.html">Cookies</a> · <a href="contacto.html">Contacto</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
